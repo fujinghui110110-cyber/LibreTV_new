@@ -6,7 +6,7 @@ export default async function middleware(request) {
   const url = new URL(request.url);
 
   // Only process HTML pages
-  const isHtmlPage = url.pathname.endsWith('.html') || url.pathname.endsWith('/');
+  const isHtmlPage = url.pathname.endsWith('.html') || url.pathname.endsWith('/') || url.pathname.startsWith('/s=');
 
   if (!isHtmlPage) {
     return; // Let the request pass through unchanged
