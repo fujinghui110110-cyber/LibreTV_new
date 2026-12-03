@@ -165,8 +165,8 @@ async function fetchContentWithType(targetUrl, requestHeaders) {
         }
 
         // 读取响应内容
-        const content = await response.text();
-        const contentType = response.headers.get('content-type') || '';
+            const contentType = response.headers.get('content-type') || '';
+        const content = /image|video|audio|font|octet/.test(contentType) ? await response.buffer() : await response.text();
         logDebug(`请求成功: ${targetUrl}, Content-Type: ${contentType}, 内容长度: ${content.length}`);
         // 返回结果
         return { content, contentType, responseHeaders: response.headers };
